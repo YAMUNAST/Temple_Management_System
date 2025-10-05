@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Your Card</title>
+</head>
+<body>
+    <h2>Your Card Is Ready!</h2>
+    <h4>QR Code:</h4>
+    <img src="data:image/png;base64,{{ qr_base64 }}" width="200">
+
+    <h4>Card Preview (JPG):</h4>
+    <img src="{{ url_for('static', filename='generated/' + jpg_path.split('/')[-1]) }}" width="400"><br>
+
+    <a href="{{ url_for('download_file', filename=jpg_path.split('/')[-1]) }}">Download JPG</a> |
+    <a href="{{ url_for('download_file', filename=pdf_path.split('/')[-1]) }}">Download PDF</a>
+    
+</body>
+</html>

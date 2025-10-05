@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Enter Details</title>
+    <script>
+        function toggleOther() {
+            var qual = document.getElementById('qualification');
+            var otherField = document.getElementById('other_qualification');
+            if (qual.value === 'others') {
+                otherField.style.display = 'block';
+            } else {
+                otherField.style.display = 'none';
+            }
+        }
+    </script>
+</head>
+<body>
+    <h2>Enter Your Details</h2>
+    <form method="POST" action="{{ url_for('result', template_id=template_id) }}" enctype="multipart/form-data">
+        Name: <input type="text" name="name" required><br>
+        Email: <input type="email" name="email" required><br>
+        Phone: <input type="text" name="phone" required><br>
+        Job: <input type="text" name="job"><br>
+        Age: <input type="number" name="age"><br>
+        Gender:
+        <select name="gender">
+            <option>Male</option>
+            <option>Female</option>
+            <option>Other</option>
+        </select><br>
+        Address: <textarea name="address" rows="3" cols="30"></textarea><br>
+        Qualification:
+        <select name="qualification" id="qualification" onchange="toggleOther()">
+            <option value="10th">10th</option>
+            <option value="12th">12th</option>
+            <option value="Degree">Degree</option>
+            <option value="others">Others</option>
+        </select><br>
+        <input type="text" name="other_qualification" id="other_qualification" style="display:none;" placeholder="Specify Qualification"><br>
+        Photo: <input type="file" name="photo" required><br><br>
+        <input type="submit" value="Generate Card">
+    </form>
+</body>
+</html>

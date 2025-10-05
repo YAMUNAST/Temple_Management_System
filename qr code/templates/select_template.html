@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block title %}Select Template | QR Card Generator{% endblock %}
+{% block content %}
+<h2>Select a Template</h2>
+<div class="row">
+    {% for id, template in templates.items() %}
+    <div class="col-md-4">
+        <div class="card">
+            <img src="{{ url_for('static', filename='images/' ~ template.image) }}" class="card-img-top" alt="Template {{ id }}">
+            <div class="card-body text-center">
+                <h5 class="card-title">{{ template.name }}</h5>
+                <a href="/form/{{ id }}" class="btn btn-primary">Choose</a>
+            </div>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+{% endblock %}
